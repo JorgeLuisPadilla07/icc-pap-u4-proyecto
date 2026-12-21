@@ -42,3 +42,37 @@ application {
     // Define the main class for the application.
     mainClass = "com.ejemplo.App"
 }
+
+plugins {
+    application
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25))
+    }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(17)
+}
+
+dependencies {
+    implementation("io.github.cdimascio:dotenv-java:3.2.0")
+    implementation("org.yaml:snakeyaml:2.5")
+    runtimeOnly("org.postgresql:postgresql:42.7.8")
+
+    testImplementation("org.junit.jupiter:junit-jupiter:5.12.2")
+}
+
+application {
+    mainClass.set("icc.ups.pap.u4.App")
+}
+
+tasks.named<JavaExec>("run") {
+    workingDir = rootProject.projectDir
+}

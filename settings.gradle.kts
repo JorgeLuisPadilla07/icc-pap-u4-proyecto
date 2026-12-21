@@ -13,3 +13,4 @@ plugins {
 
 rootProject.name = "icc-pap-u4-proyecto"
 include("app")
+rootProject.name = "icc-pap-u4-inventario"
