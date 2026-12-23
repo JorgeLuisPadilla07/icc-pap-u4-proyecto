@@ -1,5 +1,4 @@
-
-package icc.pap.u4;
+package icc.pap.u4.proyecto1.confi;
 
 import io.github.cdimascio.dotenv.Dotenv;
 import org.yaml.snakeyaml.LoaderOptions;
@@ -16,6 +15,7 @@ public record Configuracion(
         String clave
 ) {
 
+    // Carga las variables de entorno y el archivo .env
     private static final Dotenv dotenv = Dotenv.configure()
             .ignoreIfMissing()
             .load();
@@ -37,6 +37,7 @@ public record Configuracion(
                 );
             }
 
+            // Cargar la estructura del archivo YAML
             Map<String, Object> configuracion = yaml.load(entrada);
 
             if (configuracion == null ||
@@ -46,6 +47,7 @@ public record Configuracion(
                 );
             }
 
+            // Resolver las referencias a variables de entorno
             String url = resolver(database.get("url"));
             String usuario = resolver(database.get("user"));
             String clave = resolver(database.get("password"));
@@ -73,17 +75,13 @@ public record Configuracion(
             );
         }
 
+        // Identificar referencias con el formato ${VARIABLE}
         if (texto.matches("\\$\\{[A-Za-z_][A-Za-z0-9_]*\\}")) {
 
             String variable = texto.substring(2, texto.length() - 1);
 
-            // Primero busca en las variables del sistema.
-            String resultado = System.getenv(variable);
-
-            // Si no existe, busca en el archivo .env.
-            if (resultado == null || resultado.isBlank()) {
-                resultado = dotenv.get(variable);
-            }
+            // Buscar primero en el entorno y luego en .env
+            String resultado = dotenv.get(variable);
 
             if (resultado == null || resultado.isBlank()) {
                 throw new IllegalStateException(
@@ -94,6 +92,7 @@ public record Configuracion(
             return resultado;
         }
 
+        // Permitir también valores directos desde YAML
         return texto;
     }
 

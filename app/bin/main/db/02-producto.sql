@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS producto (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    codigo VARCHAR(32) NOT NULL UNIQUE,
+    nombre VARCHAR(100) NOT NULL,
+    precio NUMERIC(10, 2) NOT NULL CHECK (precio >= 0),
+    stock INTEGER NOT NULL CHECK (stock >= 0),
+    categoria_id BIGINT NOT NULL REFERENCES categoria(id)
+);

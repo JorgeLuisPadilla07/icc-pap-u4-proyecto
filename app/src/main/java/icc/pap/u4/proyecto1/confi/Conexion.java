@@ -1,4 +1,4 @@
-package icc.pap.u4;
+package icc.pap.u4.proyecto1.confi;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
